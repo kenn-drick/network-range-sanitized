@@ -12,7 +12,7 @@ RENDER_PY = Path(__file__).resolve().parents[2] / "topology" / "render.py"
 
 ANCHOR = (
     '    lines.append(f\'    iifname "{ifc["management"]}" oifname "{ifc["finance"]}" '
-    'tcp dport 22 counter log prefix "NF_ADMIN_LOGIN " accept comment "mgmt-to-finance-admin-ssh"\')'
+    'tcp dport 22 counter log prefix "NF_ADMIN_LOGIN " accept comment "NF_ADMIN_LOGIN-mgmt-to-finance-admin-ssh"\')'
 )
 
 INJECTED = (

@@ -12,7 +12,7 @@ INJECTED = (
 
 RESTORED = (
     '    lines.append(f\'    iifname "{ifc["management"]}" oifname "{ifc["finance"]}" '
-    'tcp dport 22 counter log prefix "NF_ADMIN_LOGIN " accept comment "mgmt-to-finance-admin-ssh"\')'
+    'tcp dport 22 counter log prefix "NF_ADMIN_LOGIN " accept comment "NF_ADMIN_LOGIN-mgmt-to-finance-admin-ssh"\')'
 )
 
 
