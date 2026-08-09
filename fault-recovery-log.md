@@ -10,13 +10,19 @@ fill it in from what the real run actually produced.
 
 | Step | UTC time | Evidence artifact | Locator | What it shows |
 |---|---|---|---|---|
-| Inject commit | | | git commit hash | |
-| Observed failure | | test-results.xml (red) | test id | which NET-xx case failed and how |
-| Diagnosis | | nft -j list ruleset snapshot | counter name/value | which rule/ordering caused it |
-| Repair commit | | | git commit hash | |
-| Green retest | | test-results.xml (green) | | full suite passing again |
+| Inject commit | 2026-08-09T14:42:41Z | git commit | `f8762e0` | fault(1): inject established-return removal on finance path |
+| Observed failure | 2026-08-09T14:42:41Z | test-results.xml (red) | NET-04, NET-16 | finance->servers payroll app (443) and payroll db (5432) both failed: observed allow=False |
+| Diagnosis | 2026-08-09T14:42:41Z | pcaps/collected-20260809T144224Z-fault-1-red/nftables.json | rule comment `FAULT-1-finance-established-return-removed`, handle 20, counter packets 9 bytes 540 | a more-specific servers(eth5)->finance(eth3) drop on ct state established,related sat ahead of the generic accept rule, intercepting all finance-bound return traffic |
+| Repair commit | 2026-08-09T14:43:54Z | git commit | `a4dcb5e` | fault(1): repair — established-return handling restored in topology/render.py |
+| Correction note | — | — | — | a4dcb5e's own bundled retest was invalid — `make render` rewrites nftables.conf on disk but does not hot-reload the already-running gateway's live ruleset, so that retest ran against the still-faulted live rules. Caught and corrected below. |
+| Green retest | 2026-08-09T14:47:52Z | test-results.xml (green) + pcaps/collected-20260809T144741Z-fault-1-green-confirmed | commit `0525c75`; live ruleset reload (nft -f /etc/nftables.conf) confirmed via grep -c "FAULT-1" = 0 | full suite green: 28 passed, 3 skipped |
 
-Notes:
+Notes: the repair commit and the valid green-retest evidence are
+intentionally two different commits (`a4dcb5e` then `0525c75`) — the first
+retest bundled with the repair was stale due to nftables not hot-reloading
+from a re-render; the correction commit re-verifies against the live
+ruleset rather than silently overwriting the invalid evidence.
+
 
 ## Fault 2 — Broaden management ingress beyond its declared source
 
