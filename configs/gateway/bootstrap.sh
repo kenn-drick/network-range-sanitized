@@ -1,7 +1,7 @@
 #!/bin/sh
 # GENERATED FILE — do not hand-edit.
 # Produced by topology/render.py from configs/variant/active.yml (sha256 e8042eca64e9baf743727a48c820f03029d8af1ca0951e5df5f7169dcd53f167)
-# Rendered at 2026-08-09T13:17:31Z UTC. Re-run `make render` after changing the variant file.
+# Rendered at 2026-08-09T14:42:42Z UTC. Re-run `make render` after changing the variant file.
 set -eu
 apk add --no-cache nftables iproute2 iproute2-tc tcpdump socat
 ip address add 10.61.254.2/30 dev eth1

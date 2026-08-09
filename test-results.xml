@@ -1,1 +1,95 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="3" tests="31" time="68.553" timestamp="2026-08-09T16:18:03.389946+03:00" hostname="kali"><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-01]" time="1.484" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-02]" time="3.581" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-03]" time="4.051" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-04]" time="0.548" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-05]" time="0.620" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-06]" time="3.861" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-07]" time="0.742"><skipped type="pytest.skip" message="NET-07: destination 'core' has no routable IP in this harness yet">/home/user/network-range/tests/test_control_matrix.py:136: NET-07: destination 'core' has no routable IP in this harness yet</skipped></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-08]" time="0.320"><skipped type="pytest.skip" message="NET-08: destination 'core' has no routable IP in this harness yet">/home/user/network-range/tests/test_control_matrix.py:136: NET-08: destination 'core' has no routable IP in this harness yet</skipped></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-09]" time="0.467" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-10]" time="3.877" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-11]" time="0.731" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-12]" time="3.742" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-13]" time="0.986" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-14]" time="3.863" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-15]" time="0.681" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-16]" time="0.722" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-17]" time="4.017" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-18]" time="0.553" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-19]" time="3.835" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-20]" time="0.850" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-21]" time="3.760" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-22]" time="0.808" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-23]" time="3.662" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-24]" time="3.658" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-25]" time="3.839" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-26]" time="3.599" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-27]" time="4.000" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-28]" time="3.622" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-29]" time="0.855" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-30]" time="0.902" /><testcase classname="tests.test_holdout_policy" name="test_holdout_case[NOTSET]" time="0.001"><skipped type="pytest.skip" message="No tests/hidden/holdout-fixtures.json present yet. This is expected until the assessor supplies the 5 holdout assertions — this suite exists to prove the mechanism accepts them without code changes, not to fabricate placeholder verdicts.">/home/user/network-range/tests/test_holdout_policy.py:45: No tests/hidden/holdout-fixtures.json present yet. This is expected until the assessor supplies the 5 holdout assertions — this suite exists to prove the mechanism accepts them without code changes, not to fabricate placeholder verdicts.</skipped></testcase></testsuite></testsuites>
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="3" tests="31" time="60.190" timestamp="2026-08-09T17:42:42.554539+03:00" hostname="kali"><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-01]" time="0.719" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-02]" time="3.349" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-03]" time="3.412" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-04]" time="3.321"><failure message="AssertionError: NET-04: finance -&gt; servers (payroll application) expected network=allow, observed allow=False (per-probe results=[False])&#10;assert False == True">case = {'test_id': 'NET-04', 'source_zone': 'finance', 'source_host': '', 'destination_zone': 'servers', ...}
+zone_map = {'users': {'container': 'users', 'ip': '10.61.40.10'}, 'finance': {'container': 'finance', 'ip': '10.61.20.10'}, 'engi...ing': {'container': 'engineering', 'ip': '10.61.30.10'}, 'servers': {'container': 'servers', 'ip': '10.61.50.10'}, ...}
+nft_counters = {'NF_SPOOF_DENY-users-iface-cannot-claim-another-zone-source': 0, 'NF_SPOOF_DENY-finance-iface-cannot-claim-another-zo...ing-iface-cannot-claim-another-zone-source': 0, 'NF_SPOOF_DENY-servers-iface-cannot-claim-another-zone-source': 0, ...}
+internet_ip = '203.0.113.2'
+
+    @pytest.mark.parametrize("case", _load_cases(), ids=lambda c: c["test_id"])
+    def test_control_matrix_case(case, zone_map, nft_counters, internet_ip):
+        src_zone = case["source_zone"].strip().lower()
+        dst_zone_raw = case["destination_zone"].strip().lower()
+        dst_key = ZONE_ALIASES.get(dst_zone_raw)
+        if dst_key is None:
+            pytest.skip(f"{case['test_id']}: unmapped destination zone '{dst_zone_raw}'")
+    
+        service = case["destination_service"].strip().lower()
+        expected_net = case["expected_network_result"].strip().lower()
+        expected_log = case["expected_log_result"].strip().lower()
+    
+        if src_zone not in zone_map and src_zone not in ("internet", "sensor"):
+            pytest.skip(f"{case['test_id']}: unmapped source zone '{src_zone}'")
+    
+        src_container = zone_map.get(src_zone, {}).get("container", src_zone)
+        dst_container, dst_ip = _resolve_target(zone_map, dst_key, internet_ip)
+    
+        probes = SERVICE_PORTS.get(service)
+        if probes is None:
+            pytest.skip(f"{case['test_id']}: unmapped service '{service}' — extend SERVICE_PORTS")
+        if isinstance(probes, tuple):
+            probes = [probes]
+    
+        if dst_ip is None:
+            pytest.skip(f"{case['test_id']}: destination '{dst_key}' has no routable IP in this harness yet")
+    
+        results = []
+        for proto, port in probes:
+            results.append(_probe(src_container, dst_ip, proto, port))
+    
+        observed_allow = all(results)
+        expected_allow = expected_net == "allow"
+    
+&gt;       assert observed_allow == expected_allow, (
+            f"{case['test_id']}: {src_zone} -&gt; {dst_zone_raw} ({service}) "
+            f"expected network={expected_net}, observed allow={observed_allow} "
+            f"(per-probe results={results})"
+        )
+E       AssertionError: NET-04: finance -&gt; servers (payroll application) expected network=allow, observed allow=False (per-probe results=[False])
+E       assert False == True
+
+tests/test_control_matrix.py:145: AssertionError</failure></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-05]" time="0.249" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-06]" time="3.267" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-07]" time="0.129"><skipped type="pytest.skip" message="NET-07: destination 'core' has no routable IP in this harness yet">/home/user/network-range/tests/test_control_matrix.py:136: NET-07: destination 'core' has no routable IP in this harness yet</skipped></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-08]" time="0.128"><skipped type="pytest.skip" message="NET-08: destination 'core' has no routable IP in this harness yet">/home/user/network-range/tests/test_control_matrix.py:136: NET-08: destination 'core' has no routable IP in this harness yet</skipped></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-09]" time="0.297" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-10]" time="3.324" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-11]" time="0.278" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-12]" time="3.300" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-13]" time="0.256" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-14]" time="3.278" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-15]" time="0.270" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-16]" time="3.231"><failure message="AssertionError: NET-16: finance -&gt; servers (payroll database) expected network=allow, observed allow=False (per-probe results=[False])&#10;assert False == True">case = {'test_id': 'NET-16', 'source_zone': 'finance', 'source_host': '', 'destination_zone': 'servers', ...}
+zone_map = {'users': {'container': 'users', 'ip': '10.61.40.10'}, 'finance': {'container': 'finance', 'ip': '10.61.20.10'}, 'engi...ing': {'container': 'engineering', 'ip': '10.61.30.10'}, 'servers': {'container': 'servers', 'ip': '10.61.50.10'}, ...}
+nft_counters = {'NF_SPOOF_DENY-users-iface-cannot-claim-another-zone-source': 0, 'NF_SPOOF_DENY-finance-iface-cannot-claim-another-zo...ing-iface-cannot-claim-another-zone-source': 0, 'NF_SPOOF_DENY-servers-iface-cannot-claim-another-zone-source': 0, ...}
+internet_ip = '203.0.113.2'
+
+    @pytest.mark.parametrize("case", _load_cases(), ids=lambda c: c["test_id"])
+    def test_control_matrix_case(case, zone_map, nft_counters, internet_ip):
+        src_zone = case["source_zone"].strip().lower()
+        dst_zone_raw = case["destination_zone"].strip().lower()
+        dst_key = ZONE_ALIASES.get(dst_zone_raw)
+        if dst_key is None:
+            pytest.skip(f"{case['test_id']}: unmapped destination zone '{dst_zone_raw}'")
+    
+        service = case["destination_service"].strip().lower()
+        expected_net = case["expected_network_result"].strip().lower()
+        expected_log = case["expected_log_result"].strip().lower()
+    
+        if src_zone not in zone_map and src_zone not in ("internet", "sensor"):
+            pytest.skip(f"{case['test_id']}: unmapped source zone '{src_zone}'")
+    
+        src_container = zone_map.get(src_zone, {}).get("container", src_zone)
+        dst_container, dst_ip = _resolve_target(zone_map, dst_key, internet_ip)
+    
+        probes = SERVICE_PORTS.get(service)
+        if probes is None:
+            pytest.skip(f"{case['test_id']}: unmapped service '{service}' — extend SERVICE_PORTS")
+        if isinstance(probes, tuple):
+            probes = [probes]
+    
+        if dst_ip is None:
+            pytest.skip(f"{case['test_id']}: destination '{dst_key}' has no routable IP in this harness yet")
+    
+        results = []
+        for proto, port in probes:
+            results.append(_probe(src_container, dst_ip, proto, port))
+    
+        observed_allow = all(results)
+        expected_allow = expected_net == "allow"
+    
+&gt;       assert observed_allow == expected_allow, (
+            f"{case['test_id']}: {src_zone} -&gt; {dst_zone_raw} ({service}) "
+            f"expected network={expected_net}, observed allow={observed_allow} "
+            f"(per-probe results={results})"
+        )
+E       AssertionError: NET-16: finance -&gt; servers (payroll database) expected network=allow, observed allow=False (per-probe results=[False])
+E       assert False == True
+
+tests/test_control_matrix.py:145: AssertionError</failure></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-17]" time="3.320" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-18]" time="0.274" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-19]" time="3.315" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-20]" time="0.292" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-21]" time="3.360" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-22]" time="0.254" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-23]" time="3.255" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-24]" time="3.309" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-25]" time="3.276" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-26]" time="3.216" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-27]" time="3.289" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-28]" time="3.339" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-29]" time="0.428" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-30]" time="0.310" /><testcase classname="tests.test_holdout_policy" name="test_holdout_case[NOTSET]" time="0.001"><skipped type="pytest.skip" message="No tests/hidden/holdout-fixtures.json present yet. This is expected until the assessor supplies the 5 holdout assertions — this suite exists to prove the mechanism accepts them without code changes, not to fabricate placeholder verdicts.">/home/user/network-range/tests/test_holdout_policy.py:45: No tests/hidden/holdout-fixtures.json present yet. This is expected until the assessor supplies the 5 holdout assertions — this suite exists to prove the mechanism accepts them without code changes, not to fabricate placeholder verdicts.</skipped></testcase></testsuite></testsuites>
