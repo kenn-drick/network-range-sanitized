@@ -1,0 +1,19 @@
+Checking for capability sys_nice: no
+Warning: no sys_nice capability, use --cap-add sys_nice
+Checking for capability net_admin: no
+Warning: no net_admin capability, use --cap-add net_admin
+Warning: running as root due to missing capabilities
+[1;33mNotice[0m: [32msuricata[0m: [33mThis is Suricata version 7.0.8 RELEASE running in SYSTEM mode[0m
+[33mInfo[0m: [32mcpu[0m: CPUs/cores online: 4[0m
+[33mInfo[0m: [32msuricata[0m: Setting engine mode to IDS mode by default[0m
+[33mInfo[0m: [32mioctl[0m: eth1: MTU 9500[0m
+[33mInfo[0m: [32msuricata[0m: No 'host-mode': suricata is in IDS mode, using default setting 'sniffer-only'[0m
+[33mInfo[0m: [32mlogopenfile[0m: eve-log output device (regular) initialized: eve.json[0m
+[31mWarning[0m: [32mcounters[0m: [33mstats are enabled but no loggers are active[0m
+[33mInfo[0m: [32mdetect[0m: 2 rule files processed. 5 rules successfully loaded, 0 rules failed, 0[0m
+[33mInfo[0m: [32mthreshold-config[0m: Threshold config parsed: 0 rule(s) found[0m
+[33mInfo[0m: [32mdetect[0m: 5 signatures processed. 2 are IP-only rules, 0 are inspecting packet payload, 0 inspect application layer, 0 are decoder event only[0m
+[31mWarning[0m: [32mdetect[0m: [33mrule 2200001: SYN-only to port(s) 22:22 w/o direction specified, disabling for toclient direction[0m
+[31mWarning[0m: [32mdetect[0m: [33mrule 6432002: SYN-only to port(s) 6432:6432 w/o direction specified, disabling for toclient direction[0m
+[33mInfo[0m: [32mrunmodes[0m: eth1: creating 4 threads[0m
+[1;33mNotice[0m: [32mthreads[0m: [33mThreads created -> W: 4 FM: 1 FR: 1   Engine started.[0m
