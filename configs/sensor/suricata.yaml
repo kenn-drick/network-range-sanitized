@@ -1,0 +1,24 @@
+# GENERATED FILE — do not hand-edit.
+# Produced by topology/render.py from configs/variant/active.yml (sha256 e8042eca64e9baf743727a48c820f03029d8af1ca0951e5df5f7169dcd53f167)
+# Rendered at 2026-08-09T13:17:31Z UTC. Re-run `make render` after changing the variant file.
+
+%YAML 1.1
+---
+vars:
+  address-groups:
+    HOME_NET: "[10.61.0.0/16]"
+    EXTERNAL_NET: "!$HOME_NET"
+af-packet:
+  - interface: eth1
+    cluster-id: 61
+    cluster-type: cluster_flow
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types: [alert, flow, dns, http, tls, anomaly]
+default-rule-path: /var/lib/suricata/rules
+rule-files:
+  - dmz-visibility.rules
+  - spoof-admin.rules

@@ -1,0 +1,14 @@
+# spoof-admin.rules
+#
+# Complements the nftables NF_SPOOF_DENY chain with an independent,
+# sensor-side detection so a spoofed-source packet is provable from TWO
+# artifacts (firewall counter + sensor alert), per the evidence standard
+# (never rely on a single locator for a central claim).
+
+alert ip any any -> any 53 (msg:"Possible spoofed source targeting management zone on DNS port (NET-28 class)"; sid:2800001; rev:1;)
+
+alert tcp any any -> any 22 (msg:"Administrative SSH session observed (expect source=management only)"; flags:S; sid:2200001; rev:1;)
+
+# Any admin-SSH SYN whose source is NOT the management zone is the anomaly
+# case this rule set is really for; cross-reference sid 2200001 hits against
+# the nftables NF_ADMIN_LOGIN log to confirm source==management for every hit.

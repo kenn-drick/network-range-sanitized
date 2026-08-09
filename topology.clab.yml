@@ -1,0 +1,118 @@
+# GENERATED FILE — do not hand-edit.
+# Produced by topology/render.py from configs/variant/active.yml (sha256 e8042eca64e9baf743727a48c820f03029d8af1ca0951e5df5f7169dcd53f167)
+# Rendered at 2026-08-09T13:17:31Z UTC. Re-run `make render` after changing the variant file.
+
+name: netforge-a3-v2
+topology:
+  nodes:
+    core:
+      kind: linux
+      image: quay.io/frrouting/frr:10.2.1
+      binds:
+        - configs/core/frr.conf:/etc/frr/frr.conf:ro
+      # network devices node: reachable ONLY by management (SSH/admin path)
+    gateway:
+      kind: linux
+      image: alpine:3.20
+      cmd: sleep infinity
+      binds:
+        - configs/gateway/bootstrap.sh:/bootstrap.sh:ro
+        - configs/gateway/nftables.conf:/etc/nftables.conf:ro
+        - configs/variant/active.yml:/variant/active.yml:ro
+      exec: ["sh /bootstrap.sh"]
+    sensor:
+      kind: linux
+      image: jasonish/suricata:7.0.8
+      cmd: -c /etc/suricata/suricata.yaml --af-packet=eth1 -vv
+      binds:
+        - configs/sensor/suricata.yaml:/etc/suricata/suricata.yaml:ro
+        - detections:/var/lib/suricata/rules:ro
+        - evidence:/var/log/suricata
+      # passive only: no default route, no forwarding capability granted
+    internet:
+      kind: linux
+      image: alpine:3.20
+      cmd: sleep infinity
+      binds:
+        - services/internet-stub.sh:/service.sh:ro
+      exec: ["sh /service.sh", "ip address add 203.0.113.2/30 dev eth1", "ip route replace default via 203.0.113.1"]
+      # represents the external world: a public web client/server stub
+      # and a target for outbound-egress tests
+    users:
+      kind: linux
+      image: alpine:3.20
+      cmd: sleep infinity
+      # zone: users | vlan 40 | cidr 10.61.40.0/24 | min_hosts 150
+
+      exec: ["ip address add 10.61.40.10/24 dev eth1", "ip route replace default via 10.61.40.1"]
+    finance:
+      kind: linux
+      image: alpine:3.20
+      cmd: sleep infinity
+      # zone: finance | vlan 20 | cidr 10.61.20.0/26 | min_hosts 35
+
+      binds:
+        - services/finance-admin-ssh.sh:/service.sh:ro
+      exec: ["ip address add 10.61.20.10/26 dev eth1", "sh /service.sh", "ip route replace default via 10.61.20.1"]
+    engineering:
+      kind: linux
+      image: alpine:3.20
+      cmd: sleep infinity
+      # zone: engineering | vlan 30 | cidr 10.61.30.0/25 | min_hosts 70
+
+      exec: ["ip address add 10.61.30.10/25 dev eth1", "ip route replace default via 10.61.30.1"]
+    servers:
+      kind: linux
+      image: alpine:3.20
+      cmd: sleep infinity
+      # zone: servers | vlan 50 | cidr 10.61.50.0/27 | min_hosts 20
+
+      binds:
+        - services/servers-stack.sh:/service.sh:ro
+      exec: ["ip address add 10.61.50.10/27 dev eth1", "sh /service.sh", "ip route replace default via 10.61.50.1"]
+    management:
+      kind: linux
+      image: alpine:3.20
+      cmd: sleep infinity
+      # zone: management | vlan 10 | cidr 10.61.10.0/27 | min_hosts 12
+
+      exec: ["ip address add 10.61.10.10/27 dev eth1", "ip route replace default via 10.61.10.1"]
+    guest:
+      kind: linux
+      image: alpine:3.20
+      cmd: sleep infinity
+      # zone: guest | vlan 70 | cidr 10.61.70.0/24 | min_hosts 180
+
+      exec: ["ip address add 10.61.70.10/24 dev eth1", "ip route replace default via 10.61.70.1"]
+    dmz:
+      kind: linux
+      image: alpine:3.20
+      cmd: sleep infinity
+      # zone: dmz | vlan 60 | cidr 10.61.60.0/28 | min_hosts 8
+
+      binds:
+        - services/dmz-web.sh:/service.sh:ro
+      exec: ["ip address add 10.61.60.10/28 dev eth1", "sh /service.sh", "ip route replace default via 10.61.60.1"]
+  links:
+    - endpoints: ["core:eth1", "gateway:eth1"]
+    - endpoints: ["gateway:eth2", "users:eth1"]
+    - endpoints: ["gateway:eth3", "finance:eth1"]
+    - endpoints: ["gateway:eth4", "engineering:eth1"]
+    - endpoints: ["gateway:eth5", "servers:eth1"]
+    - endpoints: ["gateway:eth6", "management:eth1"]
+    - endpoints: ["gateway:eth7", "guest:eth1"]
+    - endpoints: ["gateway:eth8", "dmz:eth1"]
+    - endpoints: ["gateway:eth9", "sensor:eth1"]
+    - endpoints: ["gateway:eth10", "internet:eth1"]
+
+# Interface map (consumed by bootstrap.sh / nftables.conf / tests):
+# eth1  -> core uplink       10.61.254.0/30
+# eth2  -> users        10.61.40.0/24
+# eth3  -> finance      10.61.20.0/26
+# eth4  -> engineering  10.61.30.0/25
+# eth5  -> servers      10.61.50.0/27
+# eth6  -> management   10.61.10.0/27
+# eth7  -> guest        10.61.70.0/24
+# eth8  -> dmz          10.61.60.0/28
+# eth9 -> sensor (mirror, no L3)
+# eth10 -> internet uplink   203.0.113.0/30

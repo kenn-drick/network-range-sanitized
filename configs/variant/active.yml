@@ -1,0 +1,66 @@
+# =============================================================================
+# ADDRESSING VARIANT FILE — single source of truth for all IP addressing.
+#
+# Per the assignment: "A hidden addressing variant ... must pass without code
+# changes outside the variant file." This is that file. Every other generated
+# artifact (topology.clab.yml, nftables.conf, bootstrap.sh, frr.conf,
+# suricata.yaml) is produced from this file by `make render` and must never
+# be hand-edited directly — hand edits will be overwritten on the next render.
+#
+# To swap to a hidden variant: replace the values below (or point
+# VARIANT_FILE at a different file with the same schema) and run
+#   make render && make clean && make lab && make test
+# =============================================================================
+
+variant_id: V2
+second_octet: 61          # address-plan.csv: V2 = 10.61.0.0/16
+
+uplinks:
+  core:                    # gateway <-> core (FRR) point-to-point
+    cidr: "10.{oct}.254.0/30"
+    gateway_ip_host: 2     # gateway's IP on this link = 10.{oct}.254.2
+    core_ip_host: 1        # core's IP on this link    = 10.{oct}.254.1
+  internet:                # gateway <-> internet point-to-point (WAN edge)
+    cidr: "203.0.113.0/30"   # RFC 5737 TEST-NET-3, documentation-only range
+    gateway_ip_host: 1
+    internet_ip_host: 2
+
+zones:
+  # order determines eth index on the gateway (eth1 = uplink to core, then
+  # zones in this order starting at eth2, sensor mirror last).
+  - name: users
+    vlan: 40
+    cidr: "10.{oct}.40.0/24"
+    min_hosts: 150
+  - name: finance
+    vlan: 20
+    cidr: "10.{oct}.20.0/26"
+    min_hosts: 35
+  - name: engineering
+    vlan: 30
+    cidr: "10.{oct}.30.0/25"
+    min_hosts: 70
+  - name: servers
+    vlan: 50
+    cidr: "10.{oct}.50.0/27"
+    min_hosts: 20
+  - name: management
+    vlan: 10
+    cidr: "10.{oct}.10.0/27"
+    min_hosts: 12
+  - name: guest
+    vlan: 70
+    cidr: "10.{oct}.70.0/24"
+    min_hosts: 180
+  - name: dmz
+    vlan: 60
+    cidr: "10.{oct}.60.0/28"
+    min_hosts: 8
+
+sensor:
+  name: sensor
+  # no IP — passive mirror only, af-packet interface, no forwarding.
+
+# host offsets within each zone CIDR
+gateway_host_offset: 1     # gateway's address on each zone = network + 1
+zone_container_host_offset: 10   # the zone's representative container = network + 10

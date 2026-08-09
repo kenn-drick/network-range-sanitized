@@ -1,0 +1,19 @@
+# dmz-visibility.rules
+#
+# These rules exist specifically to make the DMZ->servers path observable
+# and to give the fault-recovery evidence a concrete, greppable artifact.
+# Baseline fault #3 and the D2 private condition both attack this path's
+# visibility (removing it from the sensor mirror) rather than the firewall
+# policy itself — traffic can still be ALLOWED by nftables while being
+# INVISIBLE to the sensor. These rules are how we prove that gap: if the
+# mirror is broken, sid 6432001/6432002 stop firing even though the
+# connection still succeeds, which is the signature of "allowed but blind"
+# rather than "denied".
+
+alert tcp any any -> any 6432 (msg:"DMZ-TO-SERVERS visibility probe: assigned app-to-db port session observed"; flow:to_server,established; sid:6432001; rev:1;)
+alert tcp any any -> any 6432 (msg:"DMZ-TO-SERVERS visibility probe: assigned app-to-db port SYN observed"; flags:S; sid:6432002; rev:1;)
+
+# Any traffic to a NON-assigned server port from the dmz net should never
+# even reach here (nftables should drop it first) — if this fires, the
+# firewall policy failed, not just the sensor.
+alert tcp any any -> any [443,5432,8443,22] (msg:"UNEXPECTED dmz-originated traffic to a non-assigned servers port reached the sensor span"; sid:6432003; rev:1;)

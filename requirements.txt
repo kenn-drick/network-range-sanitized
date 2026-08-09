@@ -1,0 +1,13 @@
+# Python dependencies for this project.
+#
+# Everything else the project needs (Docker, containerlab, FRRouting
+# images, nftables, Suricata) is a system-level / container-runtime
+# dependency, not a pip package — see `make preflight` and README.md.
+#
+# Install with:
+#   pip install -r requirements.txt --break-system-packages
+# (or inside a venv, without --break-system-packages)
+
+PyYAML>=6.0,<7.0      # used by topology/render.py and tests/conftest.py to parse
+                       # configs/variant/active.yml and topology.clab.yml
+pytest>=8.0,<10.0      # acceptance suite runner; --junitxml is built in, no plugin needed
