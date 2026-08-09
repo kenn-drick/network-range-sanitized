@@ -278,7 +278,6 @@ def render_nftables(v: dict, variant_path: Path) -> str:
     lines.append("    type filter hook forward priority 0; policy drop;")
     lines.append("")
     lines.append("    # stateful return traffic for anything this policy already permitted")
-    lines.append(f'    iifname "{ifc["servers"]}" oifname "{ifc["finance"]}" ct state established,related counter log prefix "NF_SEGMENT_DENY " drop comment "FAULT-1-finance-established-return-removed"')
     lines.append('    ct state established,related counter log prefix "NF_STATE_ESTABLISHED " accept')
     lines.append("")
     lines.append("    # --- management: the only zone allowed to INITIATE admin sessions ---")
