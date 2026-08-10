@@ -75,14 +75,33 @@ fault, unlike the false-positive incidents in Faults 1 and 2.
 
 | Step | UTC time | Evidence artifact | Locator | What it shows |
 |---|---|---|---|---|
-| Inject commit | | | git commit hash | |
-| Observed gap | | sensor pcap (PRESENT) vs eve.json (ABSENT for sid 6432001/6432002) | interface/filter + sid | mirror intact, detection blind — the visibility-gap proof |
-| Diagnosis | | rendered configs/sensor/suricata.yaml `rule-files` list | missing entry | dmz-visibility.rules unloaded |
-| Repair commit | | | git commit hash | |
-| Green retest | | eve.json (sid 6432001/6432002 present again) | | detection restored |
+| Inject | 2026-08-10T20:23:23Z | git commit + topology/render.py diff | `db54374` | `dmz-visibility.rules` replaced with `FAULT-4-D2-dmz-visibility-rules-unloaded` marker at render.py:407; rendered suricata.yaml 24->23 lines; tc-mirred mirror left fully untouched (contrast with fault 3) |
+| Red evidence | 2026-08-10T20:23:16Z | git commit + fault-4-red/fault4-sensor-red.pcap + eve-baseline-preexisting.txt | `7b2c90f`; sensor:eth1 pcap = 7 frames (full TCP session, src_port 33629), scoped `"src_port":33629` grep on eve.json = 0 matches (exit 1) | mirror intact (packets present) but detection blind (no alert for this specific flow) — the pcap-present/eve.json-absent contrast this fault requires; live sensor config (not just rendered file) confirmed `dmz-visibility.rules` absent from `rule-files`; NET-11/full matrix stayed green (28p/3s) throughout, policy untouched |
+| Repair + green evidence | 2026-08-10T20:53:55Z | git commit + fault-4-green/fault4-sensor-green.pcap + eve-alerts-38915.json | `4edb51b`; sensor:eth1 pcap = 7 frames (src_port 38915), scoped `"src_port":38915` grep on eve.json = 3 alert events (flow_id 877842660473217), both sids 6432001 and 6432002 present | mirror still intact; detection restored — fresh dmz->servers session now fires both required sids, confirmed scoped to this exact flow, not aggregate eve.json history; live sensor config confirmed `dmz-visibility.rules` reloaded into `rule-files`; make test 28 passed, 3 skipped, 0 failed |
 
-Notes: contrast this row's pcap-present/eve.json-absent pairing against
-fault 3's pcap-absent pairing — that contrast is the specific "prove the
-visibility gap" evidence the D2 overlay asks for. Do not submit this
-section without both pcap and eve.json locators captured at the same
-moment in the fault window.
+Notes: this fault does NOT fail a NET-xx connectivity test (policy is
+untouched, same as fault 3) — NET-11 and the full matrix stayed green
+throughout. The required "prove the visibility gap" contrast against
+fault 3 is confirmed: fault 3 showed pcap-ABSENT on the sensor (mirror
+broken, policy fine); fault 4 shows pcap-PRESENT but eve.json-ABSENT for
+the matching flow (mirror fine, detection-rule layer blind) — mechanism
+correctly isolated to `configs/sensor/suricata.yaml`'s `rule-files` list,
+not `bootstrap.sh`'s mirror loop. This entire cycle was committed directly
+to `master` (no `fault-4-inject` branch was created), same pattern as
+fault 2 — confirmed via `git branch -v`, no merge step needed.
+
+Two ordering notes, both benign and documented here so they aren't
+mistaken for errors: (1) the inject commit (`db54374`) landed chronologically
+*after* its own red-state evidence commit (`7b2c90f`) — the working-tree
+diff to `render.py`/`suricata.yaml` was caught still-unstaged after the
+evidence commit and committed immediately after; the evidence itself is
+still valid since the fault was live in the running containers at
+capture time, just not yet reflected in git. (2) The eve.json check
+required scoping to each probe's specific `src_port` rather than a bare
+sid grep, because `eve.json` accumulates alerts across the project's
+entire history of redeploys — an unscoped grep for sids 6432001/6432002
+returns dozens of historical matches from fault 3 and earlier fault-4 test
+runs, which would look like a false green/red regardless of the fault's
+actual state. Both red and green evidence above were independently
+confirmed against the exact flow_id/src_port from that session's own pcap,
+not the aggregate count.
