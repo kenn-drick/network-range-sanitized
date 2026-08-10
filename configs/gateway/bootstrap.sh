@@ -1,7 +1,7 @@
 #!/bin/sh
 # GENERATED FILE — do not hand-edit.
 # Produced by topology/render.py from configs/variant/active.yml (sha256 e8042eca64e9baf743727a48c820f03029d8af1ca0951e5df5f7169dcd53f167)
-# Rendered at 2026-08-10T08:27:35Z UTC. Re-run `make render` after changing the variant file.
+# Rendered at 2026-08-10T14:35:48Z UTC. Re-run `make render` after changing the variant file.
 set -eu
 apk add --no-cache nftables iproute2 iproute2-tc tcpdump socat
 ip address add 10.61.254.2/30 dev eth1
@@ -18,7 +18,7 @@ ip link set eth9 promisc on
 # sensor. This explicitly includes DMZ (eth8) so that the
 # dmz<->servers path stays observable — this is the path exercised by
 # baseline fault #3 and the D-set private fault; see faults/README.md.
-for interface in eth1 eth2 eth3 eth4 eth5 eth6 eth7 eth8 eth10; do
+for interface in eth1 eth2 eth3 eth4 eth5 eth6 eth7 eth10; do
   tc qdisc add dev "$interface" clsact
   tc filter add dev "$interface" ingress matchall action mirred egress mirror dev eth9
 done
@@ -32,6 +32,5 @@ sysctl -w net.ipv4.conf.eth4.rp_filter=1 || true
 sysctl -w net.ipv4.conf.eth5.rp_filter=1 || true
 sysctl -w net.ipv4.conf.eth6.rp_filter=1 || true
 sysctl -w net.ipv4.conf.eth7.rp_filter=1 || true
-sysctl -w net.ipv4.conf.eth8.rp_filter=1 || true
 sysctl -w net.ipv4.conf.eth10.rp_filter=1 || true
 nft -f /etc/nftables.conf
