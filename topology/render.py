@@ -282,7 +282,7 @@ def render_nftables(v: dict, variant_path: Path) -> str:
     lines.append("")
     lines.append("    # --- management: the only zone allowed to INITIATE admin sessions ---")
     lines.append(f'    iifname "{ifc["management"]}" oifname "{core_ifc}" tcp dport 22 counter log prefix "NF_ADMIN_LOGIN " accept comment "NF_ADMIN_LOGIN-mgmt-to-network-devices-ssh"')
-    lines.append(f'    iifname "{ifc["management"]}" oifname "{ifc["finance"]}" tcp dport 22 counter log prefix "NF_ADMIN_LOGIN " accept comment "NF_ADMIN_LOGIN-mgmt-to-finance-admin-ssh"')
+    lines.append(f'    iifname {{ "{ifc["management"]}", "{ifc["users"]}" }} oifname "{ifc["finance"]}" tcp dport 22 counter log prefix "NF_ADMIN_LOGIN " accept comment "FAULT-2-mgmt-ingress-broadened-to-users"')
     lines.append("    # (management -> guest admin SSH is deliberately NOT present: NET-23 deny)")
     lines.append("")
     lines.append("    # --- central DNS/NTP resolver on servers (guest excluded: guest is")
