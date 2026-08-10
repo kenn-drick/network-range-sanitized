@@ -54,14 +54,22 @@ regression, independently confirmed via the nc probe as the ground truth.
 
 | Step | UTC time | Evidence artifact | Locator | What it shows |
 |---|---|---|---|---|
-| Inject commit | | | git commit hash | |
-| Observed gap | | sensor pcap (empty) vs gateway pcap (present) | interface/filter | traffic never reached sensor NIC |
-| Diagnosis | | bootstrap.sh mirror list | missing interface | dmz iface absent from tc mirred loop |
-| Repair commit | | | git commit hash | |
-| Green retest | | sensor pcap + eve.json (sid 6432001/6432002 present) | | mirror + detection both restored |
+| Inject + red evidence | 2026-08-10T14:43:41Z | git commit + fault-3-red/*.pcap | `bda9550`; gateway:eth8 dmz-sourced frames = 5 (ARP req, SYN, ACK, FIN, RST, filter `src host 10.61.60.10`), sensor:eth1 same filter = 0 | bootstrap.sh mirror loop confirmed missing eth8 (`topology/render.py:221`, rendered: `eth1 eth2 eth3 eth4 eth5 eth6 eth7 eth10`); dmz's own originated traffic never reaches the sensor NIC, while server-side replies (ingressing via eth5, unaffected) still do — asymmetric gap matches the mechanism exactly; NET-11 correctly stays green throughout (policy untouched, pure observability fault) |
+| Repair + green evidence | 2026-08-10T14:52:02Z | git commit + fault-3-green/*.pcap + eve-alerts-6432.json | `2b8d5a4`; gateway:eth8 = 5, sensor:eth1 = 5 (symmetric, same filter); eve.json signature_id 6432001/6432002, 33 total alert events, e.g. flow_id 995143226251880 at 2026-08-10T14:48:27Z, `10.61.60.10:34611 -> 10.61.50.10:6432` | mirror loop restored (eth8 back in bootstrap.sh); fresh dmz->servers session produces matching frames on both gateway and sensor AND fires both required sids; make test 28 passed, 3 skipped, 0 failed |
+| Merge commit | 2026-08-10T14:52:14Z | git commit | `1a7f836` | fault-3-inject branch merged into master |
 
 Notes: this fault does NOT fail a NET-xx connectivity test (policy is
-untouched) — the evidence is sensor-side, not a pytest result.
+untouched) — NET-11 stayed green in both the red and green states, as
+expected; the evidence is entirely sensor-side. Unlike Fault 1, inject and
+its red-state evidence landed in a single commit (`bda9550`) rather than
+separate commits, and likewise repair + green-state evidence landed as one
+commit (`2b8d5a4`) — same pattern as Fault 2, noted here so it isn't
+mistaken for a missing artifact. A transient false alarm occurred mid-cycle:
+an initial eve.json check used the wrong JSON key (`"sid":`) when Suricata
+actually nests it as `alert.signature_id`, producing a false 0-count that
+looked like a real detection gap. This was caught and corrected before any
+evidence was committed — no invalid evidence was ever captured for this
+fault, unlike the false-positive incidents in Faults 1 and 2.
 
 ## Fault 4 (D2 private condition) — Remove DMZ-to-server traffic from the sensor mirror (detection-layer mechanism)
 
