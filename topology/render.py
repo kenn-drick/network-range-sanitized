@@ -404,7 +404,7 @@ def render_suricata(v: dict, variant_path: Path) -> str:
     lines.append('      types: [alert, flow, dns, http, tls, anomaly]')
     lines.append('default-rule-path: /var/lib/suricata/rules')
     lines.append('rule-files:')
-    # FAULT-4-D2-dmz-visibility-rules-unloaded (see faults/fault-4/NOTES.md)
+    lines.append('  - dmz-visibility.rules')
     lines.append('  - spoof-admin.rules')
     return "\n".join(lines) + "\n"
 
