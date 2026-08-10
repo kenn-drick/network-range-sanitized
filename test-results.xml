@@ -1,1 +1,147 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="3" tests="31" time="75.021" timestamp="2026-08-10T11:08:39.782638+03:00" hostname="kali"><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-01]" time="2.208" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-02]" time="4.038" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-03]" time="3.850" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-04]" time="1.061" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-05]" time="1.268" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-06]" time="4.029" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-07]" time="0.430"><skipped type="pytest.skip" message="NET-07: destination 'core' has no routable IP in this harness yet">/home/user/network-range/tests/test_control_matrix.py:136: NET-07: destination 'core' has no routable IP in this harness yet</skipped></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-08]" time="0.428"><skipped type="pytest.skip" message="NET-08: destination 'core' has no routable IP in this harness yet">/home/user/network-range/tests/test_control_matrix.py:136: NET-08: destination 'core' has no routable IP in this harness yet</skipped></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-09]" time="0.957" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-10]" time="3.643" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-11]" time="0.840" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-12]" time="4.771" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-13]" time="0.993" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-14]" time="3.692" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-15]" time="0.473" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-16]" time="0.641" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-17]" time="4.139" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-18]" time="3.806" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-19]" time="4.037" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-20]" time="0.618" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-21]" time="3.841" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-22]" time="0.824" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-23]" time="3.979" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-24]" time="3.643" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-25]" time="4.082" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-26]" time="3.841" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-27]" time="3.841" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-28]" time="3.721" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-29]" time="0.539" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-30]" time="0.553" /><testcase classname="tests.test_holdout_policy" name="test_holdout_case[NOTSET]" time="0.001"><skipped type="pytest.skip" message="No tests/hidden/holdout-fixtures.json present yet. This is expected until the assessor supplies the 5 holdout assertions — this suite exists to prove the mechanism accepts them without code changes, not to fabricate placeholder verdicts.">/home/user/network-range/tests/test_holdout_policy.py:45: No tests/hidden/holdout-fixtures.json present yet. This is expected until the assessor supplies the 5 holdout assertions — this suite exists to prove the mechanism accepts them without code changes, not to fabricate placeholder verdicts.</skipped></testcase></testsuite></testsuites>
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="3" tests="31" time="71.160" timestamp="2026-08-10T11:28:12.666767+03:00" hostname="kali"><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-01]" time="0.442" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-02]" time="3.211" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-03]" time="9.958"><failure message="subprocess.TimeoutExpired: Command '['docker', 'exec', 'clab-netforge-a3-v2-users', 'nc', '-z', '-w', '3', '10.61.20.10', '5432']' timed out after 8 seconds">case = {'test_id': 'NET-03', 'source_zone': 'users', 'source_host': '', 'destination_zone': 'finance', ...}
+zone_map = {'users': {'container': 'users', 'ip': '10.61.40.10'}, 'finance': {'container': 'finance', 'ip': '10.61.20.10'}, 'engi...ing': {'container': 'engineering', 'ip': '10.61.30.10'}, 'servers': {'container': 'servers', 'ip': '10.61.50.10'}, ...}
+nft_counters = {'NF_SPOOF_DENY-users-iface-cannot-claim-another-zone-source': 0, 'NF_SPOOF_DENY-finance-iface-cannot-claim-another-zo...ing-iface-cannot-claim-another-zone-source': 0, 'NF_SPOOF_DENY-servers-iface-cannot-claim-another-zone-source': 0, ...}
+internet_ip = '203.0.113.2'
+
+    @pytest.mark.parametrize("case", _load_cases(), ids=lambda c: c["test_id"])
+    def test_control_matrix_case(case, zone_map, nft_counters, internet_ip):
+        src_zone = case["source_zone"].strip().lower()
+        dst_zone_raw = case["destination_zone"].strip().lower()
+        dst_key = ZONE_ALIASES.get(dst_zone_raw)
+        if dst_key is None:
+            pytest.skip(f"{case['test_id']}: unmapped destination zone '{dst_zone_raw}'")
+    
+        service = case["destination_service"].strip().lower()
+        expected_net = case["expected_network_result"].strip().lower()
+        expected_log = case["expected_log_result"].strip().lower()
+    
+        if src_zone not in zone_map and src_zone not in ("internet", "sensor"):
+            pytest.skip(f"{case['test_id']}: unmapped source zone '{src_zone}'")
+    
+        src_container = zone_map.get(src_zone, {}).get("container", src_zone)
+        dst_container, dst_ip = _resolve_target(zone_map, dst_key, internet_ip)
+    
+        probes = SERVICE_PORTS.get(service)
+        if probes is None:
+            pytest.skip(f"{case['test_id']}: unmapped service '{service}' — extend SERVICE_PORTS")
+        if isinstance(probes, tuple):
+            probes = [probes]
+    
+        if dst_ip is None:
+            pytest.skip(f"{case['test_id']}: destination '{dst_key}' has no routable IP in this harness yet")
+    
+        results = []
+        for proto, port in probes:
+&gt;           results.append(_probe(src_container, dst_ip, proto, port))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_control_matrix.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_control_matrix.py:96: in _probe
+    result = docker_exec(container, *cmd, timeout=timeout + 5)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:36: in docker_exec
+    return sh(["docker", "exec", _container(node), *args], timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:32: in sh
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:556: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:1222: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:2155: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: -9 args: ['docker', 'exec', 'clab-netforge-a3-v2-users',...&gt;, endtime = 86115.475278514, orig_timeout = 8
+stdout_seq = [], stderr_seq = [], skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() &gt; endtime:
+&gt;           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['docker', 'exec', 'clab-netforge-a3-v2-users', 'nc', '-z', '-w', '3', '10.61.20.10', '5432']' timed out after 8 seconds
+
+/usr/lib/python3.13/subprocess.py:1269: TimeoutExpired</failure></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-04]" time="0.315" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-05]" time="0.313" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-06]" time="3.288" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-07]" time="0.121"><skipped type="pytest.skip" message="NET-07: destination 'core' has no routable IP in this harness yet">/home/user/network-range/tests/test_control_matrix.py:136: NET-07: destination 'core' has no routable IP in this harness yet</skipped></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-08]" time="0.128"><skipped type="pytest.skip" message="NET-08: destination 'core' has no routable IP in this harness yet">/home/user/network-range/tests/test_control_matrix.py:136: NET-08: destination 'core' has no routable IP in this harness yet</skipped></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-09]" time="0.246" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-10]" time="3.255" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-11]" time="0.242" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-12]" time="3.246" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-13]" time="0.235" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-14]" time="3.268" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-15]" time="0.265" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-16]" time="0.337" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-17]" time="3.288" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-18]" time="0.284" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-19]" time="3.232" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-20]" time="0.245" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-21]" time="3.253" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-22]" time="0.245" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-23]" time="3.225" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-24]" time="3.296" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-25]" time="14.559"><failure message="subprocess.TimeoutExpired: Command '['docker', 'exec', 'clab-netforge-a3-v2-dmz', 'nc', '-z', '-w', '3', '203.0.113.2', '9999']' timed out after 8 seconds">case = {'test_id': 'NET-25', 'source_zone': 'dmz', 'source_host': '', 'destination_zone': 'internet', ...}
+zone_map = {'users': {'container': 'users', 'ip': '10.61.40.10'}, 'finance': {'container': 'finance', 'ip': '10.61.20.10'}, 'engi...ing': {'container': 'engineering', 'ip': '10.61.30.10'}, 'servers': {'container': 'servers', 'ip': '10.61.50.10'}, ...}
+nft_counters = {'NF_SPOOF_DENY-users-iface-cannot-claim-another-zone-source': 0, 'NF_SPOOF_DENY-finance-iface-cannot-claim-another-zo...ing-iface-cannot-claim-another-zone-source': 0, 'NF_SPOOF_DENY-servers-iface-cannot-claim-another-zone-source': 0, ...}
+internet_ip = '203.0.113.2'
+
+    @pytest.mark.parametrize("case", _load_cases(), ids=lambda c: c["test_id"])
+    def test_control_matrix_case(case, zone_map, nft_counters, internet_ip):
+        src_zone = case["source_zone"].strip().lower()
+        dst_zone_raw = case["destination_zone"].strip().lower()
+        dst_key = ZONE_ALIASES.get(dst_zone_raw)
+        if dst_key is None:
+            pytest.skip(f"{case['test_id']}: unmapped destination zone '{dst_zone_raw}'")
+    
+        service = case["destination_service"].strip().lower()
+        expected_net = case["expected_network_result"].strip().lower()
+        expected_log = case["expected_log_result"].strip().lower()
+    
+        if src_zone not in zone_map and src_zone not in ("internet", "sensor"):
+            pytest.skip(f"{case['test_id']}: unmapped source zone '{src_zone}'")
+    
+        src_container = zone_map.get(src_zone, {}).get("container", src_zone)
+        dst_container, dst_ip = _resolve_target(zone_map, dst_key, internet_ip)
+    
+        probes = SERVICE_PORTS.get(service)
+        if probes is None:
+            pytest.skip(f"{case['test_id']}: unmapped service '{service}' — extend SERVICE_PORTS")
+        if isinstance(probes, tuple):
+            probes = [probes]
+    
+        if dst_ip is None:
+            pytest.skip(f"{case['test_id']}: destination '{dst_key}' has no routable IP in this harness yet")
+    
+        results = []
+        for proto, port in probes:
+&gt;           results.append(_probe(src_container, dst_ip, proto, port))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_control_matrix.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_control_matrix.py:96: in _probe
+    result = docker_exec(container, *cmd, timeout=timeout + 5)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:36: in docker_exec
+    return sh(["docker", "exec", _container(node), *args], timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:32: in sh
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:556: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:1222: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:2155: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: -9 args: ['docker', 'exec', 'clab-netforge-a3-v2-dmz', '...&gt;, endtime = 86157.895236414, orig_timeout = 8
+stdout_seq = [], stderr_seq = [], skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() &gt; endtime:
+&gt;           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['docker', 'exec', 'clab-netforge-a3-v2-dmz', 'nc', '-z', '-w', '3', '203.0.113.2', '9999']' timed out after 8 seconds
+
+/usr/lib/python3.13/subprocess.py:1269: TimeoutExpired</failure></testcase><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-26]" time="3.292" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-27]" time="3.238" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-28]" time="3.276" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-29]" time="0.281" /><testcase classname="tests.test_control_matrix" name="test_control_matrix_case[NET-30]" time="0.299" /><testcase classname="tests.test_holdout_policy" name="test_holdout_case[NOTSET]" time="0.000"><skipped type="pytest.skip" message="No tests/hidden/holdout-fixtures.json present yet. This is expected until the assessor supplies the 5 holdout assertions — this suite exists to prove the mechanism accepts them without code changes, not to fabricate placeholder verdicts.">/home/user/network-range/tests/test_holdout_policy.py:45: No tests/hidden/holdout-fixtures.json present yet. This is expected until the assessor supplies the 5 holdout assertions — this suite exists to prove the mechanism accepts them without code changes, not to fabricate placeholder verdicts.</skipped></testcase></testsuite></testsuites>
