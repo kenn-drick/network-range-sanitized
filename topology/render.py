@@ -217,7 +217,7 @@ def render_bootstrap(v: dict, variant_path: Path) -> str:
     lines.append(f"# sensor. This explicitly includes DMZ ({dmz_ifc_name}) so that the")
     lines.append("# dmz<->servers path stays observable — this is the path exercised by")
     lines.append("# baseline fault #3 and the D-set private fault; see faults/README.md.")
-    mirrored = ["eth1"] + [ifc for name, ifc in zone_ifaces if name != "dmz"] + [inet_eth]  # FAULT-3-dmz-excluded-from-mirror
+    mirrored = ["eth1"] + [ifc for _, ifc in zone_ifaces] + [inet_eth]
     lines.append(f'for interface in {" ".join(mirrored)}; do')
     lines.append('  tc qdisc add dev "$interface" clsact')
     lines.append(f'  tc filter add dev "$interface" ingress matchall action mirred egress mirror dev {sensor_eth}')
