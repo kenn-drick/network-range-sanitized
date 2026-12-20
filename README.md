@@ -2,13 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Intern code | REDACTED |
 | Track | SOC_ANALYSIS |
 | Stage | 7 (Advanced Project 3 of 5) |
-| Private assignment set | D2 |
-| Evidence marker | `REDACTED` |
 | Assigned variant | V2 (second octet 61 — `10.61.0.0/16`) |
-| Base archive | `soc-analysis-stage-7-shared-b1.tar.gz`, sha256 `33281c8381cf7a7744f76e016d7b3cb3957f491422a8987dd7d483890009e1fd` (verified before extraction) |
 
 ## What this is
 
