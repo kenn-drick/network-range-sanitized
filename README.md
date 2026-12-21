@@ -14,16 +14,16 @@ addressing-dependent artifact (`topology.clab.yml`, `configs/gateway/*`,
 `configs/variant/active.yml`. To swap to a hidden addressing variant,
 replace that one file and re-run `make render` — no other file changes.
 
-## Tool versions (fill in from `make preflight` on the real host)
+## Tool versions 
 
 ```
-docker:          <28.5.2>
-containerlab:    <0.77.0>
-nft:             <v1.1.7>
-suricata:        <8.0.8>
-python3:         <3.14.10>
-pytest / pyyaml: <9.1.1>
-host OS:         <7.2.15+kali-amd64>
+docker:          28.5.2
+containerlab:    0.77.0
+nft:             v1.1.7
+suricata:        8.0.8
+python3:         3.14.10
+pytest / pyyaml: 9.1.1
+host OS:         7.2.15+kali-amd64
 ```
 
 ## Reproduction order (exact)
