@@ -100,7 +100,7 @@ network-range/
 └── continuity-record.md
 ```
 
-## Design notes worth knowing before you defend this
+## Design notes worth knowing
 
 - **DNS log categorization**: `log at resolver` (NET-13/NET-01) is treated
   as a DNS-protocol-level tag (Suricata's `dns` eve event type / the
@@ -128,7 +128,7 @@ network-range/
   before final submission; don't assume this scaffold's interpretation is
   the graded one without checking.
 
-## Known limitations of this scaffold (be ready to name these in defense)
+## Known limitations of this scaffold 
 
 - Never executed against real containerlab/Docker (no privileged nested
   networking available where this was authored) — nftables ruleset syntax
