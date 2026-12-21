@@ -1,10 +1,4 @@
-# SOC Advanced Project 3 — Seven-Zone Enterprise Detection Range
-
-| Field | Value |
-|---|---|
-| Track | SOC_ANALYSIS |
-| Stage | 7 (Advanced Project 3 of 5) |
-| Assigned variant | V2 (second octet 61 — `10.61.0.0/16`) |
+# Seven-Zone Enterprise Detection Range
 
 ## What this is
 
