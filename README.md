@@ -23,13 +23,13 @@ replace that one file and re-run `make render` — no other file changes.
 ## Tool versions (fill in from `make preflight` on the real host)
 
 ```
-docker:          <fill in>
-containerlab:    <fill in>
-nft:             <fill in>
-suricata:        <fill in>
-python3:         <fill in>
-pytest / pyyaml: <fill in>
-host OS:         <fill in>
+docker:          <28.5.2>
+containerlab:    <0.77.0>
+nft:             <v1.1.7>
+suricata:        <8.0.8>
+python3:         <3.14.10>
+pytest / pyyaml: <9.1.1>
+host OS:         <7.2.15+kali-amd64>
 ```
 
 ## Reproduction order (exact)
